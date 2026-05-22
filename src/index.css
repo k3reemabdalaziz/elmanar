@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Baloo Bhaijaan 2", "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom smooth scrolling and micro scrollbars */
+html, body {
+  scroll-behavior: smooth;
+  font-family: "Baloo Bhaijaan 2", "Cairo", "Tajawal", system-ui, -apple-system, sans-serif !important;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Accessible Senior Mode Styling */
+.senior-mode {
+  font-size: 1.15rem; /* Increase base font size globally */
+}
+
+.senior-mode p, 
+.senior-mode span, 
+.senior-mode label, 
+.senior-mode input, 
+.senior-mode select,
+.senior-mode button,
+.senior-mode h3, 
+.senior-mode a {
+  font-weight: 700 !important; /* Bold texts for senior readability */
+}
+
+.senior-mode h1 {
+  font-size: 2.15rem !important; /* Scaled for mobile */
+  line-height: 1.3 !important;
+}
+
+@media (min-width: 640px) {
+  .senior-mode h1 {
+    font-size: 3.25rem !important;
+  }
+}
+
+.senior-mode h2 {
+  font-size: 1.75rem !important; /* Scaled for mobile */
+  line-height: 1.35 !important;
+}
+
+@media (min-width: 640px) {
+  .senior-mode h2 {
+    font-size: 2.5rem !important;
+  }
+}
+
+.senior-mode .text-slate-500,
+.senior-mode .text-slate-400,
+.senior-mode .text-slate-600 {
+  color: #1e293b !important; /* Change faint slate colors to dark high contrast slate for elderly */
+}
+
+/* High Contrast View Styling */
+.high-contrast-mode {
+  background-color: #ffffff !important;
+}
+
+.high-contrast-mode * {
+  border-color: #000000 !important;
+}
+
+.high-contrast-mode p,
+.high-contrast-mode span,
+.high-contrast-mode label,
+.high-contrast-mode h1,
+.high-contrast-mode h2,
+.high-contrast-mode h3,
+.high-contrast-mode h4,
+.high-contrast-mode h5,
+.high-contrast-mode h6 {
+  color: #000000 !important;
+}
+
+/* Beautiful custom animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 122, 120, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 122, 120, 0.45);
+  }
+}
+
+.pulse-glow-card {
+  animation: pulseGlow 3s infinite;
+}
